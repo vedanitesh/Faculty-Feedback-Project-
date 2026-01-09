@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Average Feedback</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2>Average Feedback per Faculty</h2>
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Faculty ID</th>
+                <th>Avg Teaching Clarity</th>
+                <th>Avg Subject Knowledge</th>
+                <th>Avg Syllabus Completion</th>
+                <th>Avg PYQ Discussion</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in averages %}
+            <tr>
+                <td>{{ fb.faculty_id }}</td>
+                <td>{{ fb.avg_teaching|round(2) }}</td>
+                <td>{{ fb.avg_subject|round(2) }}</td>
+                <td>{{ fb.avg_syllabus|round(2) }}</td>
+                <td>{{ fb.avg_pyq|round(2) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3 class="mt-5">Faculty Feedback Analytics</h3>
+    <canvas id="feedbackChart" width="400" height="200"></canvas>
+    
+   
+
+    <a href="/admin_dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+<script>
+const facultyLabels = [{% for fb in averages %}'{{ fb.faculty_id }}',{% endfor %}];
+const teachingData = [{% for fb in averages %}{{ fb.avg_teaching|round(2) }},{% endfor %}];
+const subjectData = [{% for fb in averages %}{{ fb.avg_subject|round(2) }},{% endfor %}];
+const syllabusData = [{% for fb in averages %}{{ fb.avg_syllabus|round(2) }},{% endfor %}];
+const pyqData = [{% for fb in averages %}{{ fb.avg_pyq|round(2) }},{% endfor %}];
+
+const ctx = document.getElementById('feedbackChart').getContext('2d');
+const feedbackChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: facultyLabels,
+        datasets: [
+            {
+                label: 'Teaching Clarity',
+                data: teachingData,
+                backgroundColor: 'rgba(75, 192, 192, 0.6)'
+            },
+            {
+                label: 'Subject Knowledge',
+                data: subjectData,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)'
+            },
+            {
+                label: 'Syllabus Completion',
+                data: syllabusData,
+                backgroundColor: 'rgba(255, 206, 86, 0.6)'
+            },
+            {
+                label: 'PYQ Discussion',
+                data: pyqData,
+                backgroundColor: 'rgba(255, 99, 132, 0.6)'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            title: {
+                display: true,
+                text: 'Average Feedback per Faculty'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 5
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

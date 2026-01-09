@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2>Give Feedback for Faculty: {{ faculty_name }}</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Teaching Clarity (1-5):</label>
+            <input type="number" name="teaching_clarity" class="form-control" min="1" max="5" required>
+        </div>
+        <div class="mb-3">
+            <label>Subject Knowledge (1-5):</label>
+            <input type="number" name="subject_knowledge" class="form-control" min="1" max="5" required>
+        </div>
+        <div class="mb-3">
+            <label>Syllabus Completion (1-5):</label>
+            <input type="number" name="syllabus_completion" class="form-control" min="1" max="5" required>
+        </div>
+        <div class="mb-3">
+            <label>PYQ Discussion (1-5):</label>
+            <input type="number" name="pyq_discussion" class="form-control" min="1" max="5" required>
+        </div>
+        <div class="mb-3">
+            <label>Comments:</label>
+            <textarea name="comment" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Submit Feedback</button>
+    </form>
+    <a href="/student_dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+</body>
+</html>
